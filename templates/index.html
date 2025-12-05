@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<a href="{{ url_for('add') }}" class="btn btn-primary mb-3">➕ Add New Course</a>
+<table class="table table-bordered">
+  <thead>
+    <tr><th>ID</th><th>Name</th><th>Description</th><th>Duration</th><th>Actions</th></tr>
+  </thead>
+  <tbody>
+    {% for course in courses %}
+    <tr>
+      <td>{{ course.id }}</td>
+      <td>{{ course.name }}</td>
+      <td>{{ course.description }}</td>
+      <td>{{ course.duration }}</td>
+      <td>
+        <a href="{{ url_for('edit', id=course.id) }}" class="btn btn-warning btn-sm">✏️ Edit</a>
+        <a href="{{ url_for('delete', id=course.id) }}" class="btn btn-danger btn-sm">🗑️ Delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<hr>
+<h4>🔮 Get AI Course Recommendation</h4>
+<form method="POST" action="{{ url_for('recommend') }}">
+  <div class="mb-3">
+    <input type="text" name="keyword" class="form-control" placeholder="Enter a keyword (e.g. leadership)" required>
+  </div>
+  <button class="btn btn-info">Ask AI</button>
+</form>
+{% endblock %}

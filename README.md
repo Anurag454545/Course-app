@@ -1,41 +1,14 @@
-📚 Course App
+# Course App
 
-This Course App is a simple learning platform where users can browse available courses, enroll, and track their progress. It focuses on a clean structure, easy navigation, and essential features needed to manage and access learning content.
+A Flask app to add, edit and delete courses, with course recommendations for a keyword.
 
-🚀 Features
+Recommendations use OpenAI when an API key is set, and fall back to keyword matching otherwise.
 
-Browse courses
+**Stack:** Flask, Flask-SQLAlchemy, SQLite
 
-Enroll and learn
-
-Track progress
-
-🛠 Tech Stack
-
-Frontend: React / HTML / CSS
-
-Backend: Node.js / Django / Flask
-
-Database: MySQL / MongoDB
-
-📦 Setup
-git clone https://github.com/your-username/your-repo-name.git
-cd your-repo-name
-
-
-Install dependencies:
-
-npm install
-# or
+## Run it
+```bash
 pip install -r requirements.txt
-
-
-Run:
-
-npm start
-# or
 python app.py
-
-🤝 Contributions
-
-Open to improvements and suggestions.
+```
+Optional: add `OPENAI_API_KEY=your_key_here` to a `.env` file.
